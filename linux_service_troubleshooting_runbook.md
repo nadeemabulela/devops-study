@@ -80,7 +80,7 @@ Record the symptoms, relevant log entries, root cause (if identified), correctiv
 
 ## Nginx Health Check
 
-There's a script you can run to check the nginx service health. Just type `.\scripts\check-nginx.sh` if you're in the root directory.
+There's a script you can run to check the nginx service health. Just type `./scripts/check-nginx.sh` if you're in the root directory.
 
 ### Exit codes meaning
 
