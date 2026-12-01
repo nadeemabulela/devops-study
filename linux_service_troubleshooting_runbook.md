@@ -77,3 +77,25 @@ Confirm the service is running, accepting connections, and no longer generating 
 Record the symptoms, relevant log entries, root cause (if identified), corrective actions, and verification results. If the issue is recurring, recommend preventive measures such as monitoring, alerting, or configuration changes.
 
 **Key principle:** Investigate first, restart only when justified, and always verify that the original problem has been resolved.
+
+## Nginx Health Check
+
+There's a script you can run to check the nginx service health. Just type `./scripts/check-nginx.sh` if you're in the root directory.
+
+### Exit codes meaning
+
+**1. Exit code 0**
+- Indicates a successful check: Nginx is active.
+- Prints a success message to stdout.
+**2. Exit code 1**
+- Indicates a failed check: Nginx is not active or its status cannot be determined.
+- Prints an error message to stderr.
+
+### Troubleshooting an inactive Nginx service
+
+- Check service status and logs using systemctl status nginx and journalctl -u nginx.
+- Validate the configuration using nginx -t, resolve errors, and start the service.
+
+### Script Limitations
+- An active systemd service does not guarantee that Nginx is accepting or successfully processing HTTP requests.
+- The script does not check listening ports, HTTP responses, or external connectivity.
