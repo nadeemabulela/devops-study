@@ -78,24 +78,23 @@ Record the symptoms, relevant log entries, root cause (if identified), correctiv
 
 **Key principle:** Investigate first, restart only when justified, and always verify that the original problem has been resolved.
 
-## Nginx Health Check
+## Service Health Check Script
 
-There's a script you can run to check the nginx service health. Just type `./scripts/check-nginx.sh` if you're in the root directory.
+Use the health check script from the repository root to verify whether a systemd service is active. if you don't pass a service name to the script, it would default to checking nginx.
 
-### Exit codes meaning
+- **Check Nginx (default):**
+  ```bash
+  ./scripts/check-service.sh
+  ```
+- **Check another service:** Pass the systemd unit name as the first argument:
+  ```bash
+  ./scripts/check-service.sh <service-name>
+  ```
 
-**1. Exit code 0**
-- Indicates a successful check: Nginx is active.
-- Prints a success message to stdout.
-**2. Exit code 1**
-- Indicates a failed check: Nginx is not active or its status cannot be determined.
-- Prints an error message to stderr.
+### Exit Codes
 
-### Troubleshooting an inactive Nginx service
+- **`0` (Success):** The target service is `active`. Prints a confirmation message to `stdout`.
+- **`1` (Failure):** The target service is inactive, failed, non-existent, or invalid input was provided. Prints an error message to `stderr`.
 
-- Check service status and logs using systemctl status nginx and journalctl -u nginx.
-- Validate the configuration using nginx -t, resolve errors, and start the service.
-
-### Script Limitations
-- An active systemd service does not guarantee that Nginx is accepting or successfully processing HTTP requests.
-- The script does not check listening ports, HTTP responses, or external connectivity.
+### Limitation
+- Relying solely on systemd service status only confirms that the process is running—it does not verify that the service is listening on its expected port, responding to requests, or healthy at the application layer.
